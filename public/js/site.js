@@ -108,7 +108,12 @@
         }
       }
     });
-    gsap.from('.included-list li', { autoAlpha: 0, y: 22, duration: .7, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.included-list', start: 'top 80%' } });
+    /* Included: lead text rises in; each item lights and draws its gold rule as it crosses the middle */
+    gsap.from('.included-lead > *', { autoAlpha: 0, y: 30, duration: .9, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: '.included', start: 'top 70%' } });
+    $$('.included-list li').forEach(function (li) {
+      gsap.fromTo(li, { '--line': 0 }, { '--line': 1, ease: 'none', scrollTrigger: { trigger: li, start: 'top 80%', end: 'top 50%', scrub: true } });
+      ScrollTrigger.create({ trigger: li, start: 'top 62%', end: 'bottom 38%', toggleClass: 'on' });
+    });
 
 
     /* Parallax layers (desktop): photos drift slower than the page, headings slightly faster */
