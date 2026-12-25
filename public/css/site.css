@@ -288,7 +288,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 @media (prefers-reduced-motion:reduce){.price:hover,.included-list li:hover,.faq-list summary:hover{transform:none;padding-left:0}}
 .arrival-title{font-size:clamp(42px,4.4vw,74px)}
 .arrival-copy{width:min(640px,100%)}
-.hero-title{font-size:clamp(44px,11.5vw,184px)}
+.hero-title{font-size:clamp(44px,8vw,140px)}
 .pillar{display:flex;flex-direction:column}
 .pillar h3{order:3;margin:10px 0 0;color:var(--smoke);font-weight:500}
 .no-motion .pillar{display:flex}
