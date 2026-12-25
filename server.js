@@ -314,6 +314,38 @@ Generate a beautiful, on-brand Instagram post design using these details.`
   }
 });
 
+// Booking requests from the public site. Email delivery switches on when
+// BOOKING_TO and RESEND_API_KEY are set in Railway; until then each request
+// is written to the service log.
+const recentBookings = new Map();
+app.post('/api/book', async (req, res) => {
+  const { name = '', email = '', note = '', company = '' } = req.body || {};
+  if (company) return res.json({ ok: true });
+  const ip = req.headers['x-forwarded-for'] || req.socket.remoteAddress || '';
+  const now = Date.now();
+  if (now - (recentBookings.get(ip) || 0) < 15000) return res.status(429).json({ ok: false });
+  recentBookings.set(ip, now);
+  const n = String(name).trim().slice(0, 120), e = String(email).trim().slice(0, 200), t = String(note).trim().slice(0, 2000);
+  if (!n || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) return res.status(400).json({ ok: false });
+  console.log('[booking]', JSON.stringify({ at: new Date().toISOString(), name: n, email: e, note: t }));
+  if (process.env.BOOKING_TO && process.env.RESEND_API_KEY) {
+    try {
+      const r = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          from: process.env.BOOKING_FROM || 'Chrystel Clear <onboarding@resend.dev>',
+          to: [process.env.BOOKING_TO], reply_to: e,
+          subject: `Free consultation request: ${n}`,
+          text: `Name: ${n}\nEmail: ${e}\n\nWhere she is now:\n${t || '(not shared)'}`
+        })
+      });
+      if (!r.ok) console.error('[booking] email failed', r.status);
+    } catch (err) { console.error('[booking] email error', err.message); }
+  }
+  res.json({ ok: true });
+});
+
 // Health check (Railway uses this)
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
