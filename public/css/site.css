@@ -292,3 +292,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 .pillar{display:flex;flex-direction:column}
 .pillar h3{order:3;margin:10px 0 0;color:var(--smoke);font-weight:500}
 .no-motion .pillar{display:flex}
+@media (min-width:901px){
+  .method-pin{height:100svh;min-height:640px;padding:96px var(--pad) 28px;gap:22px;grid-template-rows:auto minmax(0,1fr) auto}
+  .method-title{font-size:clamp(28px,2.6vw,42px);max-width:none}
+  .mosaic{min-height:0;height:100%}
+  .pillars{min-height:150px}
+  .pillar-line{font-size:clamp(24px,2.1vw,34px)}
+}
+.tile-img{filter:brightness(.55) saturate(.85)}
+.tile.on .tile-img{filter:brightness(1.08) saturate(1.05)}
