@@ -310,7 +310,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;op
 .included-list{grid-column:2;grid-row:1;padding:12vh 0}
 .included-list li{position:relative;border-top-color:rgba(232,210,174,.1)}
 .included-list li::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--amber);transform:scaleX(var(--line,0));transform-origin:left}
-html:not(.no-motion) .included-list li{opacity:.35;transition:opacity .6s var(--ease),padding-left .45s var(--ease)}
+html:not(.no-motion) .included-list li{opacity:.6;transition:opacity .6s var(--ease),padding-left .45s var(--ease)}
 html:not(.no-motion) .included-list li.on{opacity:1}
 .no-motion .included-list li::before{transform:scaleX(1)}
 @media (max-width:900px){
